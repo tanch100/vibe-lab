@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "skillcheck"
+version = "0.1.0"
+description = "Lint Agent Skills (SKILL.md) for Claude Code, Codex, Cursor and other agents: spec rules, broken references, script syntax, overlapping skills, and which skill a request would trigger. Zero dependencies."
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "MIT" }
+keywords = ["agent-skills", "skill.md", "claude-code", "codex", "cursor", "linter", "ai-agents"]
+classifiers = ["Programming Language :: Python :: 3", "Environment :: Console"]
+
+[project.scripts]
+skillcheck = "skillcheck.cli:main"
+
+[tool.setuptools]
+packages = ["skillcheck"]
