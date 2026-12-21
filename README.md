@@ -11,6 +11,7 @@ Every project here is:
 
 | Project | What it does | Added |
 |---|---|---|
+| [**agentmd**](projects/agentmd) | Keep `CLAUDE.md`, `AGENTS.md`, Cursor, Copilot and Gemini instructions true: finds commands, scripts and files that no longer exist, the wrong package manager and drifted copies. `agentmd sync` generates every agent's file from one `AGENTS.md`. | 2026-12-21 |
 | [**skillcheck**](projects/skillcheck) | Lint Agent Skills (`SKILL.md`) for Claude Code, Codex and Cursor: catches YAML that silently fails to load, broken file references, script syntax errors and overlapping skills. `skillcheck match "..."` shows which skill a request would trigger. | 2026-12-17 |
 | [**vibecheck**](https://github.com/tanch100/vibecheck) | Catch the mistakes AI coding assistants leave behind: leaked API keys, truncated "rest of the code" blocks, SQL injection, invented packages. Writes a fix-it prompt for your agent. | 2026-12-14 |
 | [**ctxpack**](https://github.com/tanch100/ctxpack) | Pack a repo into one LLM-ready file that fits your token budget, with focus ranking, signature outlines for files that don't fit, and secret redaction. | 2026-12-14 |
