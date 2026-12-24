@@ -41,7 +41,8 @@ class StdioClient:
         except OSError as e:
             raise ServerError(f"could not start `{self.command}`: {e.strerror or e}")
         threading.Thread(target=self._read_stdout, daemon=True).start()
-        threading.Thread(target=self._read_stderr, daemon=True).start()
+        self._stderr_thread = threading.Thread(target=self._read_stderr, daemon=True)
+        self._stderr_thread.start()
 
     def _read_stdout(self):
         for raw in iter(self.proc.stdout.readline, b""):
@@ -92,6 +93,15 @@ class StdioClient:
         except (OSError, ValueError):
             raise ServerError("the server closed its input" + self._stderr_hint())
 
+    def _exit_message(self):
+        # stdout can close a moment before the OS reports the exit code (seen on Windows)
+        try:
+            code = self.proc.wait(timeout=3)
+        except subprocess.TimeoutExpired:
+            return "the server closed its output but kept running" + self._stderr_hint()
+        self._stderr_thread.join(timeout=1)  # let the stderr reader finish
+        return f"the server exited (code {code})" + self._stderr_hint()
+
     def _stderr_hint(self):
         tail = [l for l in self.stderr_tail if l.strip()][-3:]
         return (": " + " | ".join(tail)[:400]) if tail else ""
@@ -118,11 +128,10 @@ class StdioClient:
                 m = self._q.get(timeout=min(left, 0.5))
             except queue.Empty:
                 if self.proc.poll() is not None and self._q.empty():
-                    raise ServerError(f"the server exited (code {self.proc.returncode})" + self._stderr_hint())
+                    raise ServerError(self._exit_message())
                 continue
             if m is None:
-                code = self.proc.poll()
-                raise ServerError(f"the server exited (code {code})" + self._stderr_hint())
+                raise ServerError(self._exit_message())
             if not isinstance(m, dict):
                 continue
             if "method" in m and "id" in m:          # a request from the server
