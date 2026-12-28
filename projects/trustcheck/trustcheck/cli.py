@@ -26,21 +26,16 @@ def _fix_streams():
 def changed_files(root, ref):
     """Files changed since a git ref (committed, staged, unstaged and untracked), relative to root."""
     def git(*args):
-        r = subprocess.run(["git", "-C", root] + list(args), stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        r = subprocess.run(["git", "-c", "core.quotePath=false", "-C", root] + list(args), stdout=subprocess.PIPE, stderr=subprocess.PIPE)
         if r.returncode:
             msg = r.stderr.decode("utf-8", "replace").strip().splitlines()
             raise RuntimeError(msg[0] if msg else "git failed")
         return r.stdout.decode("utf-8", "replace")
-    top = git("rev-parse", "--show-toplevel").strip()
-    names = git("diff", "--name-only", ref).splitlines() + \
-        git("ls-files", "--others", "--exclude-standard", "--full-name").splitlines()
-    out = set()
-    for n in names:
-        full = os.path.normpath(os.path.join(top, n))
-        rel = os.path.relpath(full, os.path.abspath(root)).replace(os.sep, "/")
-        if not rel.startswith("../"):
-            out.add(rel)
-    return out
+    # ask git for paths relative to `root` itself, so no path comparison is needed (Windows short names,
+    # macOS /private/var symlinks, ...)
+    names = git("diff", "--name-only", "--relative", ref).splitlines() + \
+        git("ls-files", "--others", "--exclude-standard").splitlines()
+    return {n.strip().strip('"').replace("\\", "/") for n in names if n.strip()}
 
 
 def main(argv=None):
