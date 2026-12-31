@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fakegreen"
+version = "0.1.0"
+description = "Catch AI agents (and people) making tests pass by weakening them: deleted or skipped tests, looser assertions, changed expected answers, CI and coverage cheats."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.8"
+keywords = ["testing", "ai-agents", "claude-code", "code-review", "ci", "vibe-coding"]
+
+[project.scripts]
+fakegreen = "fakegreen.cli:main"
+
+[tool.setuptools]
+packages = ["fakegreen"]

@@ -11,6 +11,7 @@ Every project here is:
 
 | Project | What it does | Added |
 |---|---|---|
+| [**fakegreen**](projects/fakegreen) | Catch "all tests pass ✅" when an AI agent bent the tests instead of fixing the code: deleted or skipped tests, `.only`, looser assertions, changed expected answers, `continue-on-error`, lowered coverage. Six languages, a before/after scoreboard, and a Claude Code Stop hook that sends the agent back to fix it. | 2026-12-31 |
 | [**trustcheck**](projects/trustcheck) | Before you click "Trust this folder": see everything in a repo that runs by itself or steers your AI agent (Claude Code hooks, VS Code tasks, dev containers, MCP servers, install scripts), sorted by *when* it runs, plus hidden-Unicode instructions **decoded** so you can read them. `--since main` checks a pull request. | 2026-12-28 |
 | [**mcpcheck**](projects/mcpcheck) | Check every MCP server in your Claude Code, Claude Desktop, Cursor or VS Code config: does it start, is the config right (wrong key, hard-coded API keys, unset `${VARS}`), are its tools well defined, and **how many tokens of context it costs** before you type anything. | 2026-12-24 |
 | [**agentmd**](projects/agentmd) | Keep `CLAUDE.md`, `AGENTS.md`, Cursor, Copilot and Gemini instructions true: finds commands, scripts and files that no longer exist, the wrong package manager and drifted copies. `agentmd sync` generates every agent's file from one `AGENTS.md`. | 2026-12-21 |
